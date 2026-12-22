@@ -1,43 +1,53 @@
-.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--color-petrol); display: flex; flex-direction: column; min-height: min(calc(100svh - var(--header)), 1080px); }
-.art { position: absolute; z-index: -1; pointer-events: none; user-select: none; }
-.artDesktop { display: none; }
-.artMobile { right: -9%; bottom: 40px; width: 90%; max-width: 560px; }
-.copy { padding-top: clamp(44px, 11vw, 72px); padding-bottom: 300px; }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--color-petrol); display: flex; flex-direction: column; min-height: min(calc(100svh - var(--header)), 960px); }
+.art { position: absolute; z-index: -1; pointer-events: none; user-select: none; right: -9%; bottom: 40px; width: min(84%, 58svh); height: auto; }
+.copy { padding-top: clamp(32px, 9vw, 60px); padding-bottom: min(64vw, 36svh); }
+/* The second line is about 9.5 times as wide as its font size, so this fits both lines to the phone's width. */
+.title { font-size: clamp(1.75rem, calc((100vw - 42px) / 9.6), 3.25rem); line-height: 1.06; }
 .line { display: block; }
 .accent { color: var(--color-lime); }
-.lede { margin-top: 24px; max-width: 31em; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem); line-height: 1.45; color: #e4eaea; }
-.accent { display: block; }
-.actions { margin-top: 32px; display: grid; gap: 12px; max-width: 420px; }
+.lede { margin-top: 20px; max-width: 31em; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem); line-height: 1.45; color: #e4eaea; text-wrap: balance; }
+.actions { margin-top: 26px; display: grid; gap: 12px; max-width: 420px; }
 .strip { margin-top: auto; background: var(--color-petrol); border-top: 1px solid var(--line-dark); font-size: 0.9375rem; color: var(--muted-dark); }
-.strip > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; padding-block: 16px; }
-.strip a { color: #fff; }
+.strip > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; padding-block: 6px; }
+.strip a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
 .strip a:hover { color: var(--color-lime); }
 .stripHide { display: none; }
 
-/* Portrait tablets keep the stacked layout, with a larger headline and arches. */
-@media (min-width: 48rem) {
-  .hero h1 { font-size: 5.25rem; }
-  .copy { padding-top: 88px; padding-bottom: 460px; }
-  .lede { max-width: 27em; margin-top: 30px; }
-  .actions { grid-template-columns: auto auto; justify-content: start; max-width: none; margin-top: 40px; }
-  .artMobile { width: 72%; right: -4%; max-width: 640px; }
+/* Small phones: smaller arches, so they stay clear of the buttons. */
+@media (max-width: 39.99rem) and (max-height: 700px) { .art { width: 55%; } .copy { padding-bottom: 54vw; } }
+
+/* Portrait tablets keep the stacked layout. The headline now sets in two even lines. */
+@media (min-width: 40rem) {
+  .title { font-size: clamp(3.25rem, 7.6vw, 5rem); }
+  .copy { padding-top: 64px; padding-bottom: min(48vw, 40svh); }
+  .lede { max-width: 28em; margin-top: 24px; }
+  .actions { grid-template-columns: auto auto; justify-content: start; max-width: none; margin-top: 32px; }
+  .art { width: min(66%, 52svh); right: -4%; }
   .stripHide { display: inline; }
 }
 @media (min-width: 64rem) {
-  .hero h1 { font-size: clamp(4.25rem, 1.2rem + 5.1vw, 6.25rem); }
-  .artMobile { display: none; }
-  .artDesktop { display: block; right: 0; top: 0; height: 100%; width: 56%; object-fit: cover; object-position: 100% 0; mask-image: linear-gradient(90deg, transparent 4%, #000 26%); }
-  .copy { padding-block: clamp(72px, 9vw, 140px) clamp(64px, 7vw, 110px); margin-block: auto; }
-  .lede { max-width: 25em; }
-  .actions { margin-top: 44px; }
+  .title { font-size: clamp(2.875rem, 4.7vw, 5.75rem); }
+  .art { right: 0; top: 0; bottom: auto; height: 100%; width: 50%; object-fit: cover; object-position: 100% 0; mask-image: linear-gradient(90deg, transparent 6%, #000 34%); }
+  .copy { padding-block: clamp(64px, 7vw, 120px) clamp(56px, 6vw, 100px); margin-block: auto; }
+  .lede { max-width: 27em; margin-top: 28px; }
+  .actions { margin-top: 38px; }
 }
 @media (min-width: 64rem) and (max-width: 79.99rem) { .actions { grid-template-columns: minmax(0, 360px); } }
-/* Laptops with little height keep both buttons above the fold. */
 @media (min-width: 64rem) and (max-height: 820px) {
-  .hero h1 { font-size: clamp(3.5rem, 11.5svh, 5.25rem); }
   .copy { padding-block: 40px; }
   .lede { margin-top: 22px; }
   .actions { margin-top: 30px; }
+}
+/* Phones held sideways: copy on the left, arches on the right, one screen tall. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: calc(100svh - var(--header)); }
+  .title { font-size: clamp(1.75rem, 5vw, 2.875rem); }
+  .copy { padding-block: 22px; margin-block: auto; }
+  .lede { margin-top: 12px; max-width: 30em; font-size: 1rem; }
+  .actions { margin-top: 18px; grid-template-columns: auto auto; justify-content: start; max-width: none; gap: 10px; }
+  .actions > a { min-height: 46px; padding: 10px 14px; gap: 12px; }
+  .art { right: 0; top: 0; bottom: auto; height: 100%; width: 40%; object-fit: cover; object-position: 100% 0; mask-image: linear-gradient(90deg, transparent 10%, rgb(0 0 0 / 0.5) 70%); }
+  .strip > div { padding-block: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .line { animation: rise 0.85s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }

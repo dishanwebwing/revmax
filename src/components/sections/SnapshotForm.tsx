@@ -1,45 +1,96 @@
 "use client";
 
 import { ChevronDown, CircleCheck, LoaderCircle } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { ENQUIRY_EVENT, type EnquiryRequest } from "@/components/EnquiryLink";
 import { Arrow } from "@/components/ui/Arrow";
-import { EMPTY_ENQUIRY, ROOM_COUNTS, validateEnquiry, type EnquiryErrors, type EnquiryFields } from "@/lib/enquiry";
+import {
+  EMPTY_ENQUIRY, ENQUIRY_SERVICES, enquiryHeading, findPropertyType, findService, PROPERTY_TYPES, ROOM_COUNTS, validateEnquiry,
+  type EnquiryErrors, type EnquiryFields, type EnquiryService,
+} from "@/lib/enquiry";
 import { SITE } from "@/lib/site";
 import s from "./Snapshot.module.css";
 
 type Status = "idle" | "sending" | "sent" | "failed";
+type Name = keyof EnquiryFields;
 
-const INPUTS: { name: keyof EnquiryFields; label: string; autoComplete: string; type?: string; full?: boolean; inputMode?: "tel" }[] = [
-  { name: "fullName", label: "Full name", autoComplete: "name", full: true },
-  { name: "hotelName", label: "Hotel name", autoComplete: "organization" },
-  { name: "location", label: "Town or city", autoComplete: "address-level2" },
-];
+const ORDER: Name[] = ["fullName", "hotelName", "location", "roomCount", "mobile", "propertyType", "service"];
 
-export function SnapshotForm() {
-  const [values, setValues] = useState<EnquiryFields>(EMPTY_ENQUIRY);
+/** Typed details stay in memory while the visitor moves between pages. They are never written to storage. */
+let draft: Partial<EnquiryFields> = {};
+
+export function SnapshotForm({ initialService, headingLevel }: { initialService: EnquiryService; headingLevel: 2 | 3 }) {
+  const Title = headingLevel === 2 ? "h2" : "h3";
+  const [values, setValues] = useState<EnquiryFields>(() => ({ ...EMPTY_ENQUIRY, ...draft, service: initialService }));
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const form = useRef<HTMLFormElement>(null);
-  const done = useRef<HTMLDivElement>(null);
+  const done = useRef<HTMLHeadingElement>(null);
   const trap = useRef<HTMLInputElement>(null);
   const busy = useRef(false);
   /** Kept across retries so the server can recognise a repeat of the same enquiry. */
   const submissionId = useRef<string | null>(null);
 
   useEffect(() => {
-    if (status === "sent") done.current?.focus();
+    if (status === "sent") done.current?.focus({ preventScroll: true });
   }, [status]);
 
-  const set = (name: keyof EnquiryFields, value: string) => {
+  useEffect(() => {
+    const apply = ({ service, property }: EnquiryRequest) => {
+      if (busy.current) return;
+      submissionId.current = null;
+      setStatus("idle");
+      setErrors((prev) => ({ ...prev, service: undefined, propertyType: undefined }));
+      setValues((prev) => {
+        const next = { ...prev };
+        if (findPropertyType(property)) next.propertyType = property!;
+        if (findService(service)) next.service = service!;
+        // "Explore resort solutions" is broader than one service, but must not undo a service already chosen.
+        else if (property && prev.service === "free-revenue-snapshot") next.service = "general-consultation";
+        return next;
+      });
+    };
+    const fromUrl = () => {
+      const params = new URLSearchParams(location.search);
+      const request = { service: params.get("service") ?? undefined, property: params.get("property") ?? undefined };
+      if (request.service || request.property) apply(request);
+    };
+    const onRequest = (event: Event) => apply((event as CustomEvent<EnquiryRequest>).detail);
+
+    // Runs right after the page becomes interactive. Waiting for a frame here could lose text typed in between.
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      // On a slow connection someone can start typing before the scripts arrive. Keep what they typed.
+      const early: Partial<EnquiryFields> = {};
+      for (const name of ORDER) {
+        const field = form.current?.elements.namedItem(name);
+        if (name !== "service" && (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) && field.value) early[name] = field.value;
+      }
+      draft = { ...draft, ...early };
+      setValues((prev) => ({ ...prev, ...early }));
+      fromUrl();
+    });
+    window.addEventListener(ENQUIRY_EVENT, onRequest);
+    window.addEventListener("popstate", fromUrl);
+    return () => {
+      active = false;
+      window.removeEventListener(ENQUIRY_EVENT, onRequest);
+      window.removeEventListener("popstate", fromUrl);
+    };
+  }, []);
+
+  const set = (name: Name, value: string) => {
     setValues((prev) => ({ ...prev, [name]: value }));
+    if (name !== "service") draft = { ...draft, [name]: value };
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
     submissionId.current = null;
   };
 
   const showErrors = (next: EnquiryErrors) => {
     setErrors(next);
-    const order: (keyof EnquiryFields)[] = ["fullName", "hotelName", "location", "roomCount", "mobile"];
-    const first = order.find((name) => next[name]);
+    const first = ORDER.find((name) => next[name]);
     if (first) form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
   };
 
@@ -66,6 +117,7 @@ export function SnapshotForm() {
       const body: { ok?: boolean; errors?: EnquiryErrors } = await response.json().catch(() => ({}));
       if (response.ok && body.ok) {
         setStatus("sent");
+        draft = {};
       } else if (response.status === 422 && body.errors) {
         setStatus("idle");
         showErrors(body.errors);
@@ -79,57 +131,63 @@ export function SnapshotForm() {
     }
   }
 
+  const isSnapshot = values.service === "free-revenue-snapshot";
+
   if (status === "sent") {
     return (
-      <div className={`${s.form} ${s.done}`} ref={done} tabIndex={-1} role="status">
+      <div id="enquiry" className={`${s.form} ${s.done}`} role="status">
         <CircleCheck size={52} strokeWidth={1.5} className="text-lime" aria-hidden="true" />
-        <h3 className="h-sub">Your request has been sent.</h3>
+        <Title ref={done} tabIndex={-1} data-enquiry-heading className="h-sub">Thank you. Your enquiry has been sent.</Title>
         <p className="muted">
-          We will contact you on {values.mobile} about {values.hotelName}. If you would rather talk now, call{" "}
-          <a className="whitespace-nowrap text-white underline underline-offset-4" href={SITE.phoneHref}>{SITE.phone}</a>.
+          We will contact you on {values.mobile} about {findService(values.service)?.label} for {values.hotelName}. If you would prefer to
+          speak now, please call <a className="whitespace-nowrap text-white underline underline-offset-4" href={SITE.phoneHref}>{SITE.phone}</a>.
         </p>
       </div>
     );
   }
 
-  const describe = (name: keyof EnquiryFields) => ({
+  const describe = (name: Name) => ({
     name,
     id: `enquiry-${name}`,
     value: values[name],
-    required: true,
     "aria-invalid": errors[name] ? true : undefined,
     "aria-describedby": errors[name] ? `enquiry-${name}-error` : undefined,
   });
-  const error = (name: keyof EnquiryFields) =>
-    errors[name] && <p id={`enquiry-${name}-error`} className={s.error}>{errors[name]}</p>;
+
+  const field = (name: Name, label: ReactNode, control: ReactNode, full = false) => (
+    <div className={`${s.field} ${full ? s.full : ""}`}>
+      <label htmlFor={`enquiry-${name}`}>{label}</label>
+      {control}
+      {errors[name] && <p id={`enquiry-${name}-error`} className={s.error}>{errors[name]}</p>}
+    </div>
+  );
+  const select = (name: Name, options: ReactNode, required = true) => (
+    <div className={s.selectWrap}>
+      <select {...describe(name)} required={required} onChange={(e) => set(name, e.target.value)}>{options}</select>
+      <ChevronDown size={20} aria-hidden="true" />
+    </div>
+  );
 
   return (
-    <form ref={form} className={s.form} onSubmit={submit} noValidate aria-labelledby="enquiry-title">
-      <h3 id="enquiry-title" className="h-sub">Apply for your free snapshot</h3>
+    <form id="enquiry" ref={form} className={s.form} onSubmit={submit} noValidate aria-labelledby="enquiry-title">
+      <Title id="enquiry-title" tabIndex={-1} data-enquiry-heading className={s.title}>
+        {enquiryHeading(values.service, values.propertyType)}
+      </Title>
       <div className={s.fields}>
-        {INPUTS.map((input) => (
-          <div key={input.name} className={`${s.field} ${input.full ? s.full : ""}`}>
-            <label htmlFor={`enquiry-${input.name}`}>{input.label}</label>
-            <input {...describe(input.name)} type="text" autoComplete={input.autoComplete} onChange={(e) => set(input.name, e.target.value)} />
-            {error(input.name)}
-          </div>
-        ))}
-        <div className={s.field}>
-          <label htmlFor="enquiry-roomCount">Room count</label>
-          <div className={s.selectWrap}>
-            <select {...describe("roomCount")} onChange={(e) => set("roomCount", e.target.value)}>
-              <option value="">Select</option>
-              {ROOM_COUNTS.map((count) => <option key={count}>{count}</option>)}
-            </select>
-            <ChevronDown size={22} aria-hidden="true" />
-          </div>
-          {error("roomCount")}
-        </div>
-        <div className={s.field}>
-          <label htmlFor="enquiry-mobile">Mobile or WhatsApp</label>
-          <input {...describe("mobile")} type="tel" inputMode="tel" autoComplete="tel" onChange={(e) => set("mobile", e.target.value)} />
-          {error("mobile")}
-        </div>
+        {field("fullName", "Full name", <input {...describe("fullName")} required type="text" autoComplete="name" autoCapitalize="words" onChange={(e) => set("fullName", e.target.value)} />)}
+        {field("hotelName", "Hotel name", <input {...describe("hotelName")} required type="text" autoComplete="organization" autoCapitalize="words" onChange={(e) => set("hotelName", e.target.value)} />)}
+        {field("location", "Town or city", <input {...describe("location")} required type="text" autoComplete="address-level2" autoCapitalize="words" onChange={(e) => set("location", e.target.value)} />)}
+        {field("roomCount", "Number of rooms", select("roomCount", <>
+          <option value="">Select</option>
+          {ROOM_COUNTS.map((count) => <option key={count}>{count}</option>)}
+        </>))}
+        {field("mobile", "Mobile number", <input {...describe("mobile")} required type="tel" inputMode="tel" autoComplete="tel" onChange={(e) => set("mobile", e.target.value)} />)}
+        {field("propertyType", <>Property type <span className={s.optional}>(optional)</span></>, select("propertyType", <>
+          <option value="">Select</option>
+          {PROPERTY_TYPES.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
+        </>, false))}
+        {field("service", "Service interested in", select("service",
+          ENQUIRY_SERVICES.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)), true)}
       </div>
       <div className={s.trap} aria-hidden="true">
         <label>Website<input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
@@ -137,16 +195,22 @@ export function SnapshotForm() {
 
       {status === "failed" && (
         <div className={s.alert} role="alert">
-          We could not send your request, so we have not received it. Your answers are still here. Try again, or call{" "}
+          We could not send your enquiry, so we have not received it. Your details are still here. Please try again or call{" "}
           <a href={SITE.phoneHref}>{SITE.phone}</a>.
         </div>
       )}
 
       <button type="submit" className={`btn btn-lime ${s.submit}`} disabled={status === "sending"}>
-        {status === "sending" ? "Sending" : status === "failed" ? "Try again" : "Get free revenue snapshot"}
+        {status === "sending" ? "Sending" : status === "failed" ? "Try again" : isSnapshot ? "Get your free snapshot" : "Send enquiry"}
         {status === "sending" ? <LoaderCircle size={20} className={s.spin} aria-hidden="true" /> : <Arrow />}
       </button>
-      <p className={s.note}>We use these details to contact you about your snapshot.</p>
+      <span className="sr-only" role="status">{status === "sending" ? "Sending your enquiry." : ""}</span>
+      <p className={s.note}>
+        We use these details to contact you about your enquiry. <Link href="/privacy/">Privacy information</Link>
+      </p>
+      <noscript>
+        <p className={s.alert}>This form needs JavaScript. Please call {SITE.phone} instead.</p>
+      </noscript>
     </form>
   );
 }

@@ -11,9 +11,9 @@ export function Faq() {
     <section id="faq" className="section">
       <div className={`wrap ${s.grid}`}>
         <div className={s.aside}>
-          <h2 className="h-section" data-reveal>Common questions.</h2>
-          <p className="muted mt-5" data-reveal>
-            Something else on your mind? Call{" "}
+          <h2 className="h-section" data-reveal>Frequently asked questions</h2>
+          <p className="muted mt-4" data-reveal>
+            Have another question? Call{" "}
             <a href={SITE.phoneHref} className="whitespace-nowrap font-semibold text-midnight underline decoration-olive decoration-2 underline-offset-4">
               {SITE.phone}
             </a>

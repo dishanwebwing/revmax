@@ -1,33 +1,22 @@
 import { Phone } from "lucide-react";
 import Image from "next/image";
+import { EnquiryLink } from "@/components/EnquiryLink";
+import { NavAnchor } from "@/components/NavAnchor";
 import { Arrow } from "@/components/ui/Arrow";
 import { Logo } from "@/components/ui/Logo";
-import { SERVICES, SITE } from "@/lib/site";
+import { FOOTER_NAV, SITE } from "@/lib/site";
 import s from "./Closing.module.css";
-
-const COMPANY = [
-  { label: "Home", href: "/#home" },
-  { label: "About us", href: "/#about" },
-  { label: "Who we help", href: "/#who-we-help" },
-  { label: "How it works", href: "/#how-it-works" },
-];
-const RESOURCES = [
-  { label: "Free revenue snapshot", href: "/#snapshot" },
-  { label: "Revenue calculator", href: "/#revenue-calculator" },
-  { label: "Sample audit report", href: "/sample-audit-report/" },
-  { label: "Common questions", href: "/#faq" },
-];
 
 export function FinalCta() {
   return (
-    <section className={`${s.cta} on-dark`} aria-labelledby="closing-title">
+    <section className={`${s.cta} on-dark`} aria-labelledby="closing-title" data-hides-bar>
       <Image src="/art/09-hero-mobile.svg" alt="" width={900} height={900} unoptimized />
       <div className="wrap">
-        <h2 id="closing-title" className={s.big} data-reveal>
-          Ready to improve <br />your hotel’s <br />performance?
-        </h2>
+        <h2 id="closing-title" className={s.big} data-reveal>Ready to improve your hotel’s performance?</h2>
         <div className={s.actions} data-reveal>
-          <a href="#snapshot" className="btn btn-lime">Get free revenue snapshot <Arrow /></a>
+          <EnquiryLink className="btn btn-lime">
+            <span>Get your free <span className="max-sm:hidden">revenue </span>snapshot</span> <Arrow />
+          </EnquiryLink>
           <a href={SITE.phoneHref} className="btn btn-lime-line bg-petrol">Call us <Phone size={19} aria-hidden="true" /></a>
         </div>
       </div>
@@ -35,39 +24,32 @@ export function FinalCta() {
   );
 }
 
-function Links({ title, links }: { title: string; links: { label: string; href: string }[] }) {
-  return (
-    <nav aria-label={title}>
-      <h2>{title}</h2>
-      <ul>
-        {links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
-      </ul>
-    </nav>
-  );
-}
-
 export function Footer() {
   return (
-    <footer id="contact" className={`${s.footer} on-dark`}>
+    <footer id="contact" className={`${s.footer} on-dark`} data-hides-bar>
       <div className="wrap">
         <div className={s.cols}>
           <div className={s.brand}>
             <Logo />
-            <p>Hotel auditing, revenue management and cost control for independent hotels, boutique resorts and hotel groups.</p>
+            <p>{SITE.summary}</p>
           </div>
-          <Links title="Company" links={COMPANY} />
-          <Links title="Resources" links={RESOURCES} />
-          <div className="max-lg:col-span-full">
-            <Links title="Services" links={SERVICES.map((x) => ({ label: x.title, href: `/#${x.slug}` }))} />
-          </div>
+          {FOOTER_NAV.map((group) => (
+            <nav key={group.title} aria-label={group.title} className={group.wide ? s.wide : undefined}>
+              <h2>{group.title}</h2>
+              <ul>
+                {group.links.map((link) => <li key={link.label}><NavAnchor link={link} /></li>)}
+              </ul>
+            </nav>
+          ))}
           <div className={s.contact}>
             <h2>Contact</h2>
             <a href={SITE.phoneHref} className={s.phone}>{SITE.phone}</a>
-            <p>{SITE.contactName}, Hospitality Advisory</p>
-            <p>{SITE.base}<br />Serving Karnataka, Goa and Maharashtra</p>
+            <p>{SITE.contactName}, {SITE.contactRole}</p>
+            <p>{SITE.city}, {SITE.state}</p>
+            <p>Serving {SITE.coverage}</p>
           </div>
         </div>
-        <p className={s.legal}>© 2026 RevMax Hospitality Advisors. All rights reserved.</p>
+        <p className={s.legal}>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
       </div>
     </footer>
   );

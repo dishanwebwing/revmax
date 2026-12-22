@@ -3,10 +3,10 @@ import type { CSSProperties } from "react";
 import s from "./Process.module.css";
 
 const STEPS = [
-  { title: "Understand your property", text: "We learn your rooms, outlets, seasons and what is worrying you.", art: "/art/04-boutique-hotel.webp", width: 392, height: 507 },
-  { title: "Review your data", text: "We read your OTA data, rate logs, bills and daily ledgers.", art: "/art/03-auditing.webp", width: 451, height: 525 },
-  { title: "Identify opportunities", text: "You see where money is leaking and which fixes matter most.", art: "/art/02-demand.webp", width: 497, height: 519 },
-  { title: "Implement improvements", text: "We help your team change rates, controls and channels.", art: "/art/07-growth.webp", width: 437, height: 481 },
+  { title: "Understand your property", text: "We understand your property, including its rooms, outlets, seasons and priorities.", art: "/art/04-boutique-hotel.webp", width: 392, height: 507 },
+  { title: "Review your data", text: "We review OTA data, room rate history, bills and daily ledgers.", art: "/art/03-auditing.webp", width: 451, height: 525 },
+  { title: "Identify opportunities", text: "We show you where margins are under pressure and which actions matter most.", art: "/art/02-demand.webp", width: 497, height: 519 },
+  { title: "Implement improvements", text: "We support your team in updating rates, controls and booking channels.", art: "/art/07-growth.webp", width: 437, height: 481 },
 ];
 
 export function Process() {
@@ -21,7 +21,7 @@ export function Process() {
           {STEPS.map((step, i) => (
             <li key={step.title} className={s.step} data-reveal style={{ "--i": i } as CSSProperties}>
               <div className={s.art}>
-                <Image src={step.art} alt="" width={step.width} height={step.height} quality={90} sizes="(min-width: 64rem) 320px, 104px" />
+                <Image src={step.art} alt="" width={step.width} height={step.height} quality={90} sizes="(min-width: 64rem) 300px, 104px" />
               </div>
               <span className={s.tread} aria-hidden="true" />
               <div className={s.copy}>

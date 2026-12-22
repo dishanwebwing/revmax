@@ -1,22 +1,39 @@
-/** Business facts below come from the live revmaxhospitalityadvisors.com pages. */
+/** Business facts below come from the original revmaxhospitalityadvisors.com pages. Change them here and every page follows. */
 export const SITE = {
   name: "RevMax Hospitality Advisors",
+  /** Canonical URLs always use the production domain, including on staging. */
   url: "https://revmaxhospitalityadvisors.com",
   phone: "+91 99165 59481",
   phoneHref: "tel:+919916559481",
   contactName: "Satishh",
-  base: "Hubballi, Karnataka",
+  contactRole: "Hospitality Advisory",
+  city: "Hubballi",
+  state: "Karnataka",
   regions: ["Karnataka", "Goa", "Maharashtra"],
+  coverage: "Karnataka, Goa and Maharashtra",
+  summary: "Hotel auditing, revenue management and cost control for independent hotels, boutique resorts and hotel groups.",
   description:
-    "Hotel auditing, revenue management and cost control for independent hotels, boutique resorts and regional hotel groups across Karnataka, Goa and Maharashtra.",
+    "Hotel auditing, revenue management and cost control for independent hotels, boutique resorts and hotel groups in Karnataka, Goa and Maharashtra.",
 } as const;
 
-export const PLACES = [
-  "Hubballi", "Mysuru", "Coorg", "Chikmagalur", "Hampi", "Kabini",
-  "Gokarna", "Mangaluru", "South Goa", "Kolhapur", "Wayanad", "Ooty",
+/**
+ * Destinations named on the original website, limited to the three confirmed states.
+ * Wayanad and Ooty were removed because Kerala and Tamil Nadu are not confirmed service areas.
+ */
+export const DESTINATIONS = [
+  { state: "Karnataka", places: ["Hubballi", "Mysuru", "Coorg", "Chikkamagaluru", "Hampi", "Kabini", "Gokarna", "Mangaluru"] },
+  { state: "Goa", places: ["South Goa"] },
+  { state: "Maharashtra", places: ["Kolhapur"] },
+];
+
+export const CREDENTIALS = [
+  { title: "Hotel operations", text: "More than 15 years in hotels, progressing to General Manager with full profit and loss responsibility." },
+  { title: "Finance (B.Com)", text: "Ledger reconciliation, internal controls, petty cash verification, and GST and TDS records." },
+  { title: "Marketing (MBA)", text: "Room pricing, OTA channels, advertising spend and guest acquisition costs." },
 ];
 
 export type Service = {
+  /** Also the element id on the homepage, the page address and the enquiry form value. */
   slug: string;
   title: string;
   text: string;
@@ -30,50 +47,50 @@ export const SERVICES: Service[] = [
   {
     slug: "revenue-management",
     title: "Hotel revenue management",
-    text: "Room rates that move with demand, so busy weekends stop selling out at weekday prices.",
-    cta: "Fix my pricing",
+    text: "Optimise room rates through demand analysis, seasonal pricing and distribution insights to improve revenue opportunities.",
+    cta: "Optimise my pricing",
     art: "/art/07-growth.webp", width: 437, height: 481,
   },
   {
     slug: "hotel-auditing",
     title: "Financial and night auditing",
-    text: "We reconcile last night’s bills, cash and postings, then turn them into decisions for today.",
-    cta: "Audit my books",
+    text: "Reconcile daily transactions, payments and financial records to identify discrepancies and strengthen internal controls.",
+    cta: "Request an audit",
     art: "/art/03-auditing.webp", width: 451, height: 525,
   },
   {
     slug: "cost-control",
     title: "Food and beverage cost control",
-    text: "Kitchen tickets, POS bills and store stock checked against each other to find what went missing.",
-    cta: "Check my costs",
+    text: "Monitor kitchen consumption, inventory movement and billing records to identify wastage and unexplained cost variations.",
+    cta: "Review food costs",
     art: "/art/06-cost-control.webp", width: 434, height: 485,
   },
   {
     slug: "demand-forecasting",
     title: "Demand forecasting",
-    text: "Your booking history and rate logs, read forward to show which dates deserve a higher rate.",
-    cta: "Plan my demand",
+    text: "Analyse historical bookings, occupancy trends and seasonal demand to anticipate future room requirements.",
+    cta: "Forecast demand",
     art: "/art/02-demand.webp", width: 497, height: 519,
   },
   {
     slug: "ota-management",
     title: "OTA and distribution management",
-    text: "A healthier channel mix, with fewer bookings handing commission to MMT and Booking.com.",
-    cta: "Cut my commission",
+    text: "Evaluate online travel agency (OTA) performance, commission expenses and direct booking opportunities to improve distribution efficiency.",
+    cta: "Review booking channels",
     art: "/art/01-room-pricing.webp", width: 479, height: 511,
   },
   {
     slug: "operational-performance",
     title: "Operational performance",
-    text: "Front office, F&B, housekeeping and procurement reviewed by people who have run them.",
-    cta: "Review my operations",
+    text: "Assess front office, housekeeping, procurement and departmental procedures to identify recurring operational inefficiencies.",
+    cta: "Review operations",
     art: "/art/08-room-access.webp", width: 487, height: 495,
   },
   {
     slug: "compliance-auditing",
     title: "Compliance auditing",
-    text: "GST slabs, TDS, local tax rules and FSSAI standards checked before an inspector checks them.",
-    cta: "Check my compliance",
+    text: "Review agreed operational and financial records to identify compliance gaps and areas requiring professional follow-up.",
+    cta: "Discuss compliance",
     art: "/art/11-compliance.svg", width: 490, height: 630,
   },
 ];
@@ -81,90 +98,128 @@ export const SERVICES: Service[] = [
 export const AUDIENCES = [
   {
     slug: "independent-hotels",
+    propertyType: "independent-hotel",
     title: "Independent hotels",
-    text: "The financial discipline of a large chain, without having to join one.",
-    cta: "For my hotel",
+    text: "Bring structured pricing, auditing and cost control to your hotel while keeping your independence.",
+    cta: "Explore hotel solutions",
     art: "/art/04-boutique-hotel.webp", width: 392, height: 507,
   },
   {
     slug: "boutique-resorts",
+    propertyType: "boutique-resort",
     title: "Boutique resorts",
-    text: "Rates and costs planned around your seasons, so peak months carry the quiet ones.",
-    cta: "For my resort",
+    text: "Plan room rates and operating costs around your peak and off-peak seasons.",
+    cta: "Explore resort solutions",
     art: "/art/05-resort.webp", width: 457, height: 524,
   },
   {
     slug: "hotel-groups",
+    propertyType: "hotel-group",
     title: "Hotel groups",
-    text: "One way of auditing and pricing across every property in a growing regional group.",
-    cta: "For my group",
+    text: "Apply consistent auditing and pricing standards across every property in your group.",
+    cta: "Explore group solutions",
     art: "/art/08-room-access.webp", width: 487, height: 495,
   },
-];
+] as const;
 
-export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+export const servicePath = (slug: string) => `/services/${slug}/`;
+
+/** `home` is the matching section on the homepage, used when the visitor is already there. */
+export type NavLink = { label: string; href: string; home?: string };
+export type NavItem = NavLink & { id: string; children?: NavLink[] };
+
+const SERVICE_LINKS: NavLink[] = SERVICES.map((s) => ({ label: s.title, href: servicePath(s.slug), home: `#${s.slug}` }));
 
 export const NAV: NavItem[] = [
-  { label: "Home", href: "#home" },
+  { id: "home", label: "Home", href: "/", home: "#home" },
   {
-    label: "Who We Help",
-    href: "#who-we-help",
-    children: AUDIENCES.map((a) => ({ label: a.title, href: `#${a.slug}` })),
+    id: "audiences",
+    label: "Who we help",
+    href: "/#who-we-help",
+    children: AUDIENCES.map((a) => ({ label: a.title, href: `/#${a.slug}`, home: `#${a.slug}` })),
   },
+  { id: "services", label: "Services", href: "/services/", children: [...SERVICE_LINKS, { label: "All services", href: "/services/" }] },
+  { id: "about", label: "About us", href: "/about/" },
   {
-    label: "Services",
-    href: "#services",
-    children: SERVICES.map((s) => ({ label: s.title, href: `#${s.slug}` })),
-  },
-  { label: "About Us", href: "#about" },
-  {
+    id: "resources",
     label: "Resources",
-    href: "#sample-report",
+    href: "/sample-audit-report/",
     children: [
-      { label: "Sample audit report", href: "#sample-report" },
-      { label: "Revenue calculator", href: "#revenue-calculator" },
-      { label: "How it works", href: "#how-it-works" },
-      { label: "Common questions", href: "#faq" },
+      { label: "Sample audit report", href: "/sample-audit-report/" },
+      { label: "Revenue calculator", href: "/#revenue-calculator", home: "#revenue-calculator" },
+      { label: "How it works", href: "/#how-it-works", home: "#how-it-works" },
+      { label: "Frequently asked questions", href: "/#faq", home: "#faq" },
     ],
   },
-  { label: "Contact", href: "#contact" },
+  { id: "contact", label: "Contact", href: "/contact/" },
+];
+
+export const FOOTER_NAV: { title: string; links: NavLink[]; wide?: boolean }[] = [
+  {
+    title: "Company",
+    links: [
+      { label: "Home", href: "/", home: "#home" },
+      { label: "About us", href: "/about/" },
+      { label: "Who we help", href: "/#who-we-help", home: "#who-we-help" },
+      { label: "How it works", href: "/#how-it-works", home: "#how-it-works" },
+      { label: "Contact", href: "/contact/" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Revenue calculator", href: "/#revenue-calculator", home: "#revenue-calculator" },
+      { label: "Sample audit report", href: "/sample-audit-report/" },
+      { label: "FAQs", href: "/#faq", home: "#faq" },
+      { label: "Privacy information", href: "/privacy/" },
+    ],
+  },
+  { title: "Services", links: SERVICE_LINKS, wide: true },
 ];
 
 export const FAQS = [
   {
-    q: "What does hotel revenue management involve?",
-    a: "Setting room rates by demand instead of leaving one price in place. We look at your past bookings, rate logs and sales channels, then recommend when to raise, hold or lower rates and where to sell.",
+    q: "What is hotel revenue management?",
+    a: "Hotel revenue management means setting room rates according to demand rather than keeping one fixed price. We review your booking history, rate records and sales channels, then recommend when to raise, hold or lower rates and where to sell your rooms.",
   },
   {
-    q: "What do you check in a hotel audit?",
-    a: "Room pricing, kitchen tickets against POS bills, vendor invoices, cancelled bills, petty cash, stores, OTA commissions, and compliance with GST, TDS and FSSAI requirements.",
+    q: "What does night auditing involve?",
+    a: "Night auditing reconciles each day’s bills, payments, cash and room postings after the close of business. It helps you find missing entries, unapproved cancellations and payment differences while they are still easy to trace.",
   },
   {
-    q: "What is the free 1-day revenue snapshot?",
-    a: "A free review of your last 90 days of OTA distribution data and your historical rate logs. Our senior team shows you three places where your hotel is losing revenue. There is no obligation to continue.",
+    q: "How does financial auditing differ from night auditing?",
+    a: "Night auditing checks one day at a time. Our financial auditing reviews a longer period, including ledgers, vendor invoices, petty cash and internal controls. Both are advisory services and do not replace a statutory audit or certification by a qualified professional.",
   },
   {
-    q: "What information will I need to share?",
-    a: "To apply, just your name, hotel, location, room count and mobile number. For the review itself we ask for 90 days of OTA data and your rate history.",
+    q: "What is the free revenue snapshot?",
+    a: "It is a free one-day review of your last 90 days of OTA booking data and your historical room rates. Our team reviews your booking and rate data to identify up to three opportunities for improvement, where supported by the available information.",
   },
   {
-    q: "What happens to the details I send?",
-    a: "The details in the form are used to contact you about your snapshot. If you want to agree confidentiality terms before you share hotel data, tell us when we speak.",
+    q: "Am I obliged to continue after the snapshot?",
+    a: "No. The snapshot is free and carries no obligation. If you would like further support, we discuss the scope with you first.",
   },
   {
-    q: "Which hotels do you work with?",
-    a: "Independent hotels, boutique resorts and regional hotel groups. You can apply whether you have fewer than 30 rooms or more than 60.",
+    q: "What information do I need to provide?",
+    a: "The enquiry form asks for your name, hotel, town or city, number of rooms and mobile number. For the snapshot itself, we ask for 90 days of OTA booking data and your room rate history.",
+  },
+  {
+    q: "How is my information handled?",
+    a: "We use the details in the enquiry form to contact you about your request. If you would like to agree confidentiality terms before sharing hotel data, please tell us when we speak.",
+  },
+  {
+    q: "Which properties are eligible?",
+    a: "Independent hotels, boutique resorts and hotel groups can apply, whether the property has under 30 rooms, 30–59 rooms, or 60 rooms and above.",
   },
   {
     q: "Which areas do you cover?",
-    a: "We are based in Hubballi and serve hotels across Karnataka, Goa and Maharashtra. If you are nearby but outside those states, call us and ask.",
+    a: "We are based in Hubballi and work with hotels in Karnataka, Goa and Maharashtra. If your property is elsewhere, please call us to discuss availability.",
   },
   {
-    q: "How long does a full audit take?",
-    a: "The free snapshot is a one-day review. A full audit depends on your room count, outlets and the state of your records, so ask for a timeline along with your quote.",
+    q: "How long does an audit take?",
+    a: "The free snapshot is a one-day review once we have your data. The timeline for a full audit depends on the number of rooms and outlets and the condition of your records. We confirm it when we agree the scope.",
   },
   {
-    q: "How does the consultation work?",
-    a: "Apply for the snapshot or call us. We learn about your property, review your data, and walk you through what we found. You then decide whether you want help putting the changes in place.",
+    q: "How does the consultation process work?",
+    a: "Send an enquiry or call us. We discuss your property, review the relevant data and explain our findings. You then decide whether you would like our support with the next steps.",
   },
 ];

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { validateEnquiry } from "@/lib/enquiry";
+import { findPropertyType, findService, validateEnquiry } from "@/lib/enquiry";
 
 export const runtime = "nodejs";
 
@@ -64,10 +64,14 @@ export async function POST(request: Request) {
   let job = inFlight.get(id);
   if (!job) {
     job = deliver(url, {
+      // Unchanged since the first version, so existing receivers keep working. `service` says what was asked for.
       type: "free-revenue-snapshot",
       submissionId: id,
       submittedAt: new Date(now).toISOString(),
       ...data,
+      service: findService(data.service)?.label,
+      serviceId: data.service,
+      propertyType: findPropertyType(data.propertyType)?.label ?? "",
     }).finally(() => inFlight.delete(id));
     inFlight.set(id, job);
   }

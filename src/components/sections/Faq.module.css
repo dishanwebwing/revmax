@@ -1,15 +1,16 @@
-.grid { display: grid; gap: 36px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .item { border-top: 1px solid var(--line); }
 .item:last-child { border-bottom: 1px solid var(--line); }
-.item button { display: flex; width: 100%; min-height: 72px; padding-block: 18px; align-items: center; justify-content: space-between; gap: 24px; text-align: left; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.1875rem, 1.1rem + 0.45vw, 1.5rem); line-height: 1.25; letter-spacing: -0.03em; }
+.item button { display: flex; width: 100%; min-height: 58px; padding-block: 13px; align-items: center; justify-content: space-between; gap: 24px; text-align: left; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.125rem, 1.04rem + 0.42vw, 1.4375rem); line-height: 1.25; letter-spacing: -0.03em; }
 .item button:hover { color: var(--color-forest); }
 .item svg { flex: none; transition: transform 0.35s var(--ease); }
 .item button[aria-expanded="true"] svg { transform: rotate(45deg); }
 .region { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.38s var(--ease), visibility 0s 0.38s; }
 .region[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .region > div { overflow: hidden; min-height: 0; }
-.region p { max-width: 38em; padding-bottom: 28px; }
+.region p { max-width: 38em; padding-bottom: 20px; }
 @media (min-width: 64rem) {
+  .item button { min-height: 66px; }
   .grid { grid-template-columns: 4fr 7fr; gap: clamp(48px, 7vw, 128px); }
   .aside { position: sticky; top: calc(var(--header) + 48px); align-self: start; }
 }

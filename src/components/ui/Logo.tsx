@@ -16,7 +16,7 @@ export function Logo() {
         <span className="font-display text-[1.6rem] font-semibold tracking-[-0.05em] text-white">
           Rev<span className="text-lime">Max</span>{" "}
         </span>
-        <span className="mt-1 whitespace-nowrap font-display text-[0.6875rem] font-medium tracking-[0.01em] text-[#b3c2c2]">
+        <span className="mt-1 whitespace-nowrap font-display text-[0.75rem] font-medium tracking-[0.01em] text-[#b3c2c2]">
           Hospitality Advisors
         </span>
       </span>

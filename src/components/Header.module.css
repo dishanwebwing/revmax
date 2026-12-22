@@ -10,16 +10,21 @@
   .toggle { display: none; }
 }
 @media (min-width: 96rem) { .bar { max-width: none; padding-inline: var(--edge); } }
-.list { display: flex; gap: clamp(2px, 0.5vw, 10px); }
+.list { display: flex; gap: clamp(0px, 0.4vw, 10px); }
 .item { position: relative; }
 .link { display: flex; align-items: center; gap: 6px; height: 48px; padding-inline: clamp(7px, 0.85vw, 14px); font-family: var(--font-display); font-weight: 500; font-size: 0.9380rem; white-space: nowrap; color: #fff; transition: color 0.2s; }
 .link:hover, .item[data-open="true"] .link { color: var(--color-lime); }
+/* Marks the page the visitor is on. */
+.link { position: relative; }
+.link::after { content: ""; position: absolute; left: clamp(7px, 0.85vw, 14px); right: clamp(7px, 0.85vw, 14px); bottom: 7px; height: 2px; background: var(--color-lime); transform: scaleX(0); transform-origin: left; transition: transform 0.28s var(--ease); }
+:is(.link[data-current="true"], .item[data-current="true"] .link)::after { transform: none; }
 .chev { width: 16px; height: 16px; color: var(--color-lime); transition: transform 0.28s var(--ease); }
 .item[data-open="true"] .chev { transform: rotate(180deg); }
 .menu { position: absolute; top: 100%; left: -10px; min-width: 300px; padding: 10px; background: #fff; color: var(--color-midnight); border-radius: 14px; box-shadow: 0 18px 40px rgb(11 27 30 / 0.22); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.28s var(--ease), visibility 0s 0.2s; }
 .item[data-open="true"] .menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .menu a { display: block; padding: 11px 14px; border-radius: 8px; font-size: 1rem; line-height: 1.35; --focus: #315b27; transition: background-color 0.2s; }
 .menu a:hover { background: var(--color-lime); }
+.menu a[aria-current="page"] { background: var(--color-cool); font-weight: 600; }
 
 .dialog { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; background: var(--color-midnight); color: #fff; opacity: 0; transform: translateY(-14px); transition: opacity 0.28s, transform 0.35s var(--ease), display 0.35s allow-discrete, overlay 0.35s allow-discrete; overflow-y: auto; overscroll-behavior: contain; }
 .dialog[open] { opacity: 1; transform: none; display: flex; flex-direction: column; }
@@ -27,13 +32,17 @@
 .dialogBar { display: flex; align-items: center; justify-content: space-between; height: var(--header); flex: none; padding-inline: 18px; border-bottom: 1px solid rgb(237 241 240 / 0.1); position: sticky; top: 0; background: var(--color-midnight); z-index: 1; }
 .mobileList { padding: 12px 22px 28px; }
 .mobileList > li { border-bottom: 1px solid var(--line-dark); }
-.mobileLink { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 62px; font-family: var(--font-display); font-size: 1.625rem; letter-spacing: -0.035em; text-align: left; }
+.mobileLink { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 58px; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.03em; text-align: left; }
 .mobileLink[aria-expanded="true"] { color: var(--color-lime); }
 .mobileLink[aria-expanded="true"] svg { transform: rotate(180deg); }
 .mobileLink svg { color: var(--color-lime); transition: transform 0.28s var(--ease); }
 .sub { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s var(--ease), visibility 0s 0.32s; }
 .sub[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .sub > ul { overflow: hidden; min-height: 0; }
-.sub a { display: block; padding: 11px 0; color: var(--muted-dark); font-size: 1.0625rem; }
+.sub a[aria-current="page"], .mobileLink[aria-current="page"] { color: var(--color-lime); }
+.sub a { display: block; padding: 10px 0; color: var(--muted-dark); font-size: 1.0625rem; }
 .sub li:last-child { padding-bottom: 16px; }
 .dialogActions { margin-top: auto; padding: 8px 22px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 10px; }
+/* Phones held sideways: two actions fit on one row. */
+@media (max-height: 500px) and (orientation: landscape) { .dialogActions { grid-template-columns: 1fr 1fr; } .mobileLink { min-height: 50px; font-size: 1.25rem; } }
+@media print { .header { display: none; } }

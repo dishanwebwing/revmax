@@ -1,17 +1,27 @@
 "use client";
 
 import { ChevronDown, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { EnquiryLink } from "@/components/EnquiryLink";
+import { NavAnchor } from "@/components/NavAnchor";
 import { Arrow } from "@/components/ui/Arrow";
 import { Logo } from "@/components/ui/Logo";
-import { NAV } from "@/lib/site";
+import { NAV, type NavItem } from "@/lib/site";
 import s from "./Header.module.css";
 
+const HOME = { label: "Home", href: "/", home: "#home" };
+const CALCULATOR = { label: "Revenue calculator", href: "/#revenue-calculator", home: "#revenue-calculator" };
+
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const nav = useRef<HTMLElement>(null);
+
+  const isCurrent = (item: NavItem) =>
+    item.children ? item.children.some((c) => !c.href.includes("#") && c.href === pathname) || (item.id === "services" && pathname.startsWith("/services/")) : item.href === pathname;
 
   useEffect(() => {
     if (!open) return;
@@ -33,69 +43,75 @@ export function Header() {
     };
   }, [open]);
 
-  useEffect(() => {
-    // A menu left open while the window grows past the breakpoint would trap the page.
-    const wide = window.matchMedia("(min-width: 80rem)");
-    const close = () => wide.matches && dialog.current?.close();
-    wide.addEventListener("change", close);
-    return () => wide.removeEventListener("change", close);
-  }, []);
-
-  const openMenu = () => {
+  const unlock = () => {
+    document.documentElement.style.overflow = "";
+  };
+  const openMenu = (event: MouseEvent<HTMLButtonElement>) => {
+    // Safari does not focus a clicked button, so without this the dialog could not hand focus back to it.
+    event.currentTarget.focus({ preventScroll: true });
     dialog.current?.showModal();
     document.documentElement.style.overflow = "hidden";
   };
-  const closeMenu = () => dialog.current?.close();
+  // Unlocked at once, not on the later close event, so a link can start scrolling the page straight away.
+  const closeMenu = () => {
+    unlock();
+    dialog.current?.close();
+  };
+
+  useEffect(() => {
+    // A menu left open while the window grows past the breakpoint would trap the page.
+    const wide = window.matchMedia("(min-width: 80rem)");
+    const close = () => {
+      if (wide.matches) dialog.current?.close();
+    };
+    wide.addEventListener("change", close);
+    return () => {
+      wide.removeEventListener("change", close);
+      unlock();
+    };
+  }, []);
 
   return (
     <header className={`${s.header} on-dark`}>
       <div className={s.bar}>
-        <a href="#home" className="justify-self-start">
-          <Logo />
-        </a>
+        <NavAnchor link={HOME} className="justify-self-start"><Logo /></NavAnchor>
 
         <nav ref={nav} aria-label="Main" className={s.nav}>
           <ul className={s.list}>
             {NAV.map((item) =>
               item.children ? (
                 <li
-                  key={item.label}
+                  key={item.id}
                   className={s.item}
-                  data-open={open === item.label.replace(/\s/g, "")}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(item.label.replace(/\s/g, ""))}
+                  data-open={open === item.id}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(item.id)}
                   onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
                   onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(null)}
                 >
                   <button
                     type="button"
                     className={s.link}
-                    aria-expanded={open === item.label.replace(/\s/g, "")}
-                    aria-controls={`menu-${item.label.replace(/\s/g, "")}`}
+                    data-current={isCurrent(item)}
+                    aria-expanded={open === item.id}
+                    aria-controls={`menu-${item.id}`}
                     onClick={(e) => {
-                      const id = item.label.replace(/\s/g, "");
                       // Hover has already opened it for mouse users, so only keyboard and touch toggle.
                       const byMouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
-                      setOpen(open === id && !byMouse ? null : id);
+                      setOpen(open === item.id && !byMouse ? null : item.id);
                     }}
                   >
                     {item.label}
                     <ChevronDown className={s.chev} strokeWidth={2.5} aria-hidden="true" />
                   </button>
-                  <ul id={`menu-${item.label.replace(/\s/g, "")}`} className={s.menu}>
+                  <ul id={`menu-${item.id}`} className={s.menu}>
                     {item.children.map((child) => (
-                      <li key={child.href}>
-                        <a href={child.href} onClick={() => setOpen(null)}>
-                          {child.label}
-                        </a>
-                      </li>
+                      <li key={child.label}><NavAnchor link={child} onClick={() => setOpen(null)} /></li>
                     ))}
                   </ul>
                 </li>
               ) : (
-                <li key={item.label} className={s.item}>
-                  <a href={item.href} className={s.link}>
-                    {item.label}
-                  </a>
+                <li key={item.id} className={s.item} data-current={isCurrent(item)}>
+                  <NavAnchor link={item} className={s.link} />
                 </li>
               ),
             )}
@@ -103,12 +119,8 @@ export function Header() {
         </nav>
 
         <div className={s.actions}>
-          <a href="#revenue-calculator" className="btn btn-sm btn-lime-line">
-            Revenue calculator
-          </a>
-          <a href="#snapshot" className="btn btn-sm btn-lime">
-            Get free snapshot
-          </a>
+          <NavAnchor link={CALCULATOR} className="btn btn-sm btn-lime-line" />
+          <EnquiryLink className="btn btn-sm btn-lime">Free snapshot</EnquiryLink>
         </div>
 
         <button type="button" className={s.toggle} aria-label="Open menu" aria-haspopup="dialog" onClick={openMenu}>
@@ -116,14 +128,7 @@ export function Header() {
         </button>
       </div>
 
-      <dialog
-        ref={dialog}
-        className={s.dialog}
-        aria-label="Menu"
-        onClose={() => {
-          document.documentElement.style.overflow = "";
-        }}
-      >
+      <dialog ref={dialog} className={s.dialog} aria-label="Menu" onClose={unlock}>
         <div className={s.dialogBar}>
           <Logo />
           <button type="button" className={s.toggle} aria-label="Close menu" onClick={closeMenu}>
@@ -134,45 +139,34 @@ export function Header() {
           <ul className={s.mobileList}>
             {NAV.map((item) =>
               item.children ? (
-                <li key={item.label}>
+                <li key={item.id}>
                   <button
                     type="button"
                     className={s.mobileLink}
-                    aria-expanded={expanded === item.label}
-                    onClick={() => setExpanded(expanded === item.label ? null : item.label)}
+                    aria-expanded={expanded === item.id}
+                    aria-controls={`mobile-${item.id}`}
+                    onClick={() => setExpanded(expanded === item.id ? null : item.id)}
                   >
                     {item.label}
                     <ChevronDown size={24} aria-hidden="true" />
                   </button>
-                  <div className={s.sub} data-open={expanded === item.label}>
+                  <div id={`mobile-${item.id}`} className={s.sub} data-open={expanded === item.id}>
                     <ul>
                       {item.children.map((child) => (
-                        <li key={child.href}>
-                          <a href={child.href} onClick={closeMenu}>
-                            {child.label}
-                          </a>
-                        </li>
+                        <li key={child.label}><NavAnchor link={child} onClick={closeMenu} /></li>
                       ))}
                     </ul>
                   </div>
                 </li>
               ) : (
-                <li key={item.label}>
-                  <a href={item.href} className={s.mobileLink} onClick={closeMenu}>
-                    {item.label}
-                  </a>
-                </li>
+                <li key={item.id}><NavAnchor link={item} className={s.mobileLink} onClick={closeMenu} /></li>
               ),
             )}
           </ul>
         </nav>
         <div className={s.dialogActions}>
-          <a href="#revenue-calculator" className="btn btn-lime-line" onClick={closeMenu}>
-            Revenue calculator <Arrow />
-          </a>
-          <a href="#snapshot" className="btn btn-lime" onClick={closeMenu}>
-            Get free snapshot <Arrow />
-          </a>
+          <NavAnchor link={CALCULATOR} className="btn btn-lime-line" onClick={closeMenu}>Revenue calculator <Arrow /></NavAnchor>
+          <EnquiryLink className="btn btn-lime" onClick={closeMenu}>Get your free snapshot <Arrow /></EnquiryLink>
         </div>
       </dialog>
     </header>

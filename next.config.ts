@@ -7,11 +7,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/index.html", destination: "/", permanent: true },
-      // Temporary until /about/ is built, then switch to a permanent redirect to it.
-      { source: "/about.html", destination: "/#about", permanent: false },
+      { source: "/about.html", destination: "/about/", permanent: true },
     ];
   },
   async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     return [
       {
         source: "/:path*",
@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
+      // Keeps every *.vercel.app address out of search. It is matched by host name, so the production domain is never affected.
+      { source: "/:path*", has: [{ type: "host", value: "(?<preview>.*\\.vercel\\.app)" }], headers: noindex },
+      // For staging on any other host. Never set this on production.
+      ...(process.env.SITE_NOINDEX === "true" ? [{ source: "/:path*", headers: noindex }] : []),
     ];
   },
 };
