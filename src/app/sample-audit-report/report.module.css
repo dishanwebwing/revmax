@@ -1,0 +1,26 @@
+.page { background: var(--color-cool); min-height: 100svh; padding: 20px 14px 56px; }
+.bar { max-width: 900px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.sheet { max-width: 900px; margin-inline: auto; background: #fff; font-size: 1.0625rem; }
+.top { background: var(--color-midnight); color: #fff; padding: clamp(24px, 5vw, 48px); }
+.top h1 { margin-top: 36px; font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); line-height: 1.03; letter-spacing: -0.05em; font-weight: 400; }
+.notice { background: var(--color-lime); padding: 16px clamp(24px, 5vw, 48px); font-weight: 600; }
+.body { padding: clamp(24px, 5vw, 48px); display: grid; gap: 40px; }
+.body h2 { font-size: 1.625rem; letter-spacing: -0.035em; line-height: 1.2; margin-bottom: 12px; }
+.total { font-family: var(--font-display); font-size: clamp(2.75rem, 2rem + 3vw, 4rem); line-height: 1.05; letter-spacing: -0.055em; }
+.body table { width: 100%; border-collapse: collapse; line-height: 1.4; }
+.body :is(th, td) { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.body thead th { font-size: 1rem; border-bottom: 2px solid var(--color-midnight); }
+.body tr :is(th, td):last-child { text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.body tfoot :is(th, td) { font-weight: 700; border-bottom: 0; }
+.body small { display: block; font-size: 0.9375rem; font-weight: 400; color: var(--muted); }
+.actions li { padding-block: 10px; border-bottom: 1px solid var(--line); }
+@page { size: A4; margin: 12mm; }
+@media print {
+  .page { background: #fff; padding: 0; }
+  .bar { display: none; }
+  .sheet { font-size: 11pt; max-width: none; }
+  .body { gap: 22px; padding: 24px 0 0; }
+  .top { padding: 24px; } .top h1 { margin-top: 20px; font-size: 32pt; } .notice { padding: 10px 24px; }
+  .sheet, .top, .notice { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .body section { break-inside: avoid; }
+}

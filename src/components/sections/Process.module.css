@@ -1,0 +1,32 @@
+.process { background: #fff; overflow: clip; }
+.steps { margin-top: 48px; list-style: none; }
+.step { position: relative; display: grid; grid-template-columns: 1fr 104px; column-gap: 18px; padding: 0 0 48px 32px; }
+.step:last-child { padding-bottom: 0; }
+.step::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: -10px; width: 2px; background: var(--color-olive); }
+.step:last-child::before { display: none; }
+.step::after { content: ""; position: absolute; left: 0; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-lime); box-shadow: 0 0 0 2px var(--color-midnight); }
+.art { grid-column: 2; grid-row: 1 / 3; }
+.art img { width: 100%; height: auto; }
+.num { font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; color: var(--color-forest); line-height: 1.6; }
+.copy { grid-column: 1; grid-row: 1; }
+.copy h3 { margin-top: 2px; }
+.copy p { margin-top: 10px; }
+.tread { display: none; }
+@media (min-width: 64rem) {
+  /* Four stairs. Each illustration stands on its own tread. */
+  .steps { --rise: clamp(48px, 5vw, 84px); display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 24px; align-items: start; }
+  .step { display: block; padding: calc((3 - var(--i)) * var(--rise)) 0 0; }
+  .step::before, .step::after { display: none; }
+  .art { height: clamp(200px, 19vw, 320px); display: flex; align-items: flex-end; padding-left: 8%; }
+  .art img { height: 100%; width: auto; }
+  .tread { position: relative; display: block; height: 3px; margin-top: -4px; background: var(--color-midnight); transform-origin: left; }
+  .step + .step .tread::before { content: ""; position: absolute; left: 0; top: 0; width: 3px; height: var(--rise); background: var(--color-midnight); }
+  .copy { padding: 24px 28px 0 20px; }
+  .step:first-child .copy { padding-left: 0; }
+}
+/* Pull the stairs up beside the heading so the top right corner is used. */
+@media (min-width: 75rem) { .steps { margin-top: calc(-1 * clamp(110px, 11vw, 190px)); } .head { max-width: 50%; } }
+@media (min-width: 64rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .tread { transition: transform 0.7s var(--ease); transition-delay: calc(var(--i) * 140ms); }
+  .step:not([data-shown]) .tread { transform: scaleX(0); }
+}

@@ -1,0 +1,18 @@
+.who { background: var(--color-midnight); overflow: clip; isolation: isolate; }
+.bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; opacity: 0.75; }
+.head { text-align: center; color: var(--color-lime); margin-bottom: clamp(44px, 6vw, 96px); }
+.list { display: grid; gap: 72px; }
+.item { display: flex; flex-direction: column; align-items: center; text-align: center; scroll-margin-top: calc(var(--header) + 24px); }
+.art { height: clamp(210px, 21vw, 340px); display: flex; align-items: flex-end; }
+.art img { height: 100%; width: auto; transition: transform 0.45s var(--ease); }
+.item h3 { margin-top: 32px; font-size: 1.1875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.item p { margin: 12px 0 26px; max-width: 20em; color: #d3dddd; }
+.item .cta { min-width: 220px; }
+@media (min-width: 48rem) {
+  .list { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  /* The middle one sits lower so the three read as an arrangement, not a row. */
+  .item:nth-child(2) { margin-top: clamp(32px, 5vw, 88px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .item:hover .art img { transform: translateY(-8px) rotate(2.5deg); }
+}

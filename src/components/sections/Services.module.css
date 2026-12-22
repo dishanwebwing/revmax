@@ -1,0 +1,34 @@
+.services { background: #fff; overflow: clip; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: clamp(32px, 4vw, 64px); }
+.controls { display: flex; gap: 10px; }
+.arrowBtn { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--color-midnight); transition: background-color 0.25s, color 0.25s, opacity 0.25s; }
+.arrowBtn:hover:not(:disabled) { background: var(--color-midnight); color: var(--color-lime); }
+.arrowBtn:disabled { opacity: 0.3; }
+.viewport { overflow: hidden; padding-inline: var(--edge); }
+.track { display: flex; gap: 14px; touch-action: pan-y pinch-zoom; list-style: none; }
+.viewport[data-ready="true"] .track { cursor: grab; }
+.viewport[data-ready="true"] .track:active { cursor: grabbing; }
+/* clip, not hidden: a hidden box can still be scrolled by the browser when a link targets a card. */
+.viewport[data-ready="true"] { overflow: clip; }
+/* Until the carousel starts, the row scrolls natively. */
+.viewport[data-ready="false"] { overflow-x: auto; }
+.card { position: relative; flex: 0 0 90%; max-width: 420px; min-width: 0; height: 540px; border-radius: 26px; overflow: hidden; isolation: isolate; padding: 30px 26px; display: flex; flex-direction: column; user-select: none; }
+.teal { background: var(--color-midnight); color: #fff; --focus: var(--color-lime); }
+.grey { background: var(--color-mist); }
+.lime { background: var(--color-lime); --focus: var(--color-midnight); }
+.card p { margin-top: 14px; font-size: 1.0625rem; line-height: 1.45; max-width: 23em; }
+.teal p { color: #cbd6d6; }
+.grey p { color: #36494c; }
+.lime p { color: #21351f; }
+.art { position: absolute; z-index: -1; left: 0; right: 0; bottom: -34px; height: 56%; display: flex; justify-content: center; align-items: flex-end; }
+.art img { height: 100%; width: auto; max-width: 92%; object-fit: contain; object-position: bottom; transition: transform 0.45s var(--ease); transform-origin: 50% 80%; }
+.cta { margin-top: auto; align-self: center; width: 100%; }
+@media (min-width: 48rem) {
+  .track { gap: 20px; }
+  .card { flex-basis: clamp(340px, 28.6vw, 520px); max-width: none; height: clamp(570px, 45vw, 700px); padding: 38px 34px 40px; }
+  .art { height: 60%; }
+  .cta { width: auto; min-width: 74%; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .art img { transform: translateY(-12px) rotate(-3deg); }
+}
