@@ -19,6 +19,8 @@
 /* Two lines are reserved for every title, so descriptions start level. */
 .card h3 { min-height: 2.24em; }
 .card p { margin-top: 10px; font-size: 1.0625rem; line-height: 1.42; max-width: 24em; }
+/* Text keeps its full height; only the artwork may shrink. */
+.card > :is(h3, p, a) { flex-shrink: 0; }
 .teal p { color: #cbd6d6; }
 .grey p { color: #36494c; }
 .lime p { color: #21351f; }
@@ -33,16 +35,35 @@
   .art { height: 52%; bottom: -36px; }
   .cta { width: 100%; }
 }
-@media (min-width: 90rem) { .art { height: 55%; } }
+@media (max-width: 47.99rem) {
+  .card { flex-basis: 84%; height: 400px; padding: 22px 20px 20px; }
+  .card h3 { min-height: 0; }
+  .card p { font-size: 0.9375rem; margin-top: 8px; }
+}
+/* Three whole cards, with the artwork sitting above each button. */
+@media (min-width: 64rem) {
+  .head { margin-bottom: 24px; }
+  .arrowBtn { width: 42px; height: 42px; }
+  .card { flex: 0 0 calc((100% - 40px) / 3); height: 420px; padding: 24px; border-radius: 20px; }
+  .card h3 { min-height: 0; }
+  .card p { font-size: 0.9375rem; margin-top: 8px; max-width: none; }
+  .more { min-height: 34px; font-size: 0.9375rem; }
+  .art { height: 155px; bottom: 80px; }
+}
+/* Narrow cards: the artwork keeps the same place above the button, but gives way when long text needs the room. */
+@media (max-width: 47.99rem), (min-width: 64rem) and (max-width: 79.99rem) {
+  .art { position: relative; order: 1; bottom: auto; flex: 0 1 145px; height: auto; min-height: 0; margin: auto 0 12px; }
+  .cta { order: 2; margin-top: 0; }
+}
 /* Phones held sideways: text on the left, artwork on the right, so a card fits one screen. */
 @media (max-height: 500px) and (orientation: landscape) {
   .card { flex-basis: min(86%, 500px); max-width: none; height: 248px; padding: 18px 20px; }
   .card h3 { min-height: 0; max-width: 100%; }
   .card p { margin-top: 6px; max-width: 72%; font-size: 1rem; line-height: 1.35; }
   .more { min-height: 40px; }
-  .art { left: auto; right: -14px; bottom: -14px; width: 36%; height: 66%; }
+  .art { position: absolute; margin: 0; left: auto; right: -14px; bottom: -14px; width: 36%; height: 66%; }
   .art img { max-width: 100%; }
-  .cta { width: auto; align-self: flex-start; min-height: 46px; padding-block: 10px; }
+  .cta { width: auto; margin-top: auto; align-self: flex-start; min-height: 46px; padding-block: 10px; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:hover .art img { transform: translateY(-12px) rotate(-3deg); }

@@ -26,18 +26,14 @@
   .stripHide { display: inline; }
 }
 @media (min-width: 64rem) {
-  .title { font-size: clamp(2.875rem, 4.7vw, 5.75rem); }
+  .hero { min-height: min(calc(100svh - var(--header)), 600px); }
+  .title { font-size: clamp(2.75rem, 3.6vw, 3.5rem); }
   .art { right: 0; top: 0; bottom: auto; height: 100%; width: 50%; object-fit: cover; object-position: 100% 0; mask-image: linear-gradient(90deg, transparent 6%, #000 34%); }
-  .copy { padding-block: clamp(64px, 7vw, 120px) clamp(56px, 6vw, 100px); margin-block: auto; }
-  .lede { max-width: 27em; margin-top: 28px; }
-  .actions { margin-top: 38px; }
+  .copy { padding-block: 32px; margin-block: auto; }
+  .lede { max-width: 27em; font-size: 1.125rem; margin-top: 18px; }
+  .actions { margin-top: 26px; }
 }
 @media (min-width: 64rem) and (max-width: 79.99rem) { .actions { grid-template-columns: minmax(0, 360px); } }
-@media (min-width: 64rem) and (max-height: 820px) {
-  .copy { padding-block: 40px; }
-  .lede { margin-top: 22px; }
-  .actions { margin-top: 30px; }
-}
 /* Phones held sideways: copy on the left, arches on the right, one screen tall. */
 @media (max-height: 500px) and (orientation: landscape) {
   .hero { min-height: calc(100svh - var(--header)); }

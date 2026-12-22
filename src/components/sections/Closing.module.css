@@ -22,10 +22,17 @@
 /* Two columns only where every service name still reads comfortably. */
 @media (min-width: 24rem) and (max-width: 63.99rem) { .wide ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; } }
 @media (min-width: 40rem) and (max-width: 63.99rem) { .cta > img { width: 36%; right: -8%; } }
+@media (max-width: 47.99rem) { .big { font-size: 2rem; } }
 @media (max-height: 500px) and (orientation: landscape) { .cta { padding-block: 44px; } .big { font-size: clamp(1.75rem, 5vw, 2.875rem); } }
 @media (min-width: 64rem) {
   .cols { grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 2.6fr) minmax(0, 4fr) auto; gap: 28px clamp(20px, 2.4vw, 44px); }
   .brand, .contact, .wide { grid-column: auto; }
+  .cta { padding-block: 64px; }
+  .big { font-size: 3rem; }
+  .actions { margin-top: 24px; }
+  .actions :global(.btn):not(:global(.btn-lime)):hover { background: var(--color-lime); color: var(--color-midnight); }
+  .footer { padding-top: 40px; }
+  .footer li a { min-height: 30px; font-size: 0.9375rem; padding-block: 3px; }
+  .legal { margin-top: 24px; }
 }
-@media (min-width: 64rem) and (hover: hover) { .footer li a { min-height: 36px; } }
 @media print { .footer { display: none; } }

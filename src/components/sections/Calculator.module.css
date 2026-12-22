@@ -55,7 +55,41 @@
 .basis[open] svg { transform: rotate(180deg); }
 .basis ul { padding: 0 0 14px 18px; list-style: disc; font-size: 1rem; line-height: 1.45; display: grid; gap: 6px; }
 .saving p { margin: 8px 0 14px; font-size: 1rem; color: #21351f; }
+/* The second value in each min() only takes over for very long totals, so they never leave the card. */
+@media (max-width: 47.99rem) {
+  .big { font-size: min(2.125rem, calc(100cqi / (var(--len) * 0.6))); }
+  .saving strong { font-size: min(1.875rem, calc(100cqi / (var(--len) * 0.6))); }
+  .out { padding: 20px; border-radius: 20px; }
+  .saving { margin: 16px -20px -20px; padding: 18px 20px 20px; border-radius: 0 0 20px 20px; }
+  .value { font-size: 1.375rem; }
+  .reset { min-height: 48px; }
+}
 @media (min-width: 64rem) {
-  .head { grid-template-columns: 7fr 5fr; align-items: end; }
-  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 104px); align-items: start; }
+  .calc { padding-block: 28px; }
+  .head { grid-template-columns: auto minmax(0, 24rem); justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .head h2 { white-space: nowrap; }
+  .head h2 br { display: none; }
+  .head p { font-size: 0.9375rem; }
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: stretch; }
+  .segment span { min-height: 34px; font-size: 0.9375rem; }
+  .reset { min-height: 34px; font-size: 0.9375rem; }
+  .field { padding-block: 7px 0; }
+  .fieldTop label { font-size: 0.9375rem; }
+  .hint { font-size: 0.8125rem; margin-top: 0; }
+  .value { font-size: 1.25rem; }
+  .value input { padding-block: 2px; }
+  .range { height: 26px; display: block; }
+  .out { padding: 18px 26px; border-radius: 20px; }
+  .big { font-size: min(2.25rem, calc(100cqi / (var(--len) * 0.6))); }
+  .bar { height: 22px; margin-top: 12px; }
+  .key { margin-top: 6px; font-size: 0.9375rem; }
+  .key > div { padding-block: 4px; }
+  .facts { margin-top: 6px; padding-top: 10px; }
+  .facts dt { font-size: 0.875rem; }
+  .facts dd { font-size: 1.25rem; margin-top: 0; }
+  .saving { margin: 14px -26px -18px; padding: 12px 26px 16px; border-radius: 0 0 20px 20px; }
+  .saving strong { font-size: min(2rem, calc(100cqi / (var(--len) * 0.6))); margin-top: 0; }
+  .saving p { margin: 4px 0 8px; font-size: 0.875rem; }
+  .basis { margin-bottom: 12px; }
+  .basis summary { min-height: 36px; font-size: 0.9375rem; }
 }

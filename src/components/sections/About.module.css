@@ -13,10 +13,16 @@
 .places { margin-top: clamp(36px, 5.4vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 @media (min-width: 40rem) and (max-width: 63.99rem) { .arch { width: 420px; } }
 @media (min-width: 48rem) { .creds > div { grid-template-columns: 11em 1fr; } }
+@media (max-width: 47.99rem) { .years { font-size: 3.75rem; } .places { margin-top: 28px; } }
 @media (min-width: 64rem) {
-  .arch { aspect-ratio: 4 / 5; padding: 8%; }
+  .grid, .places { grid-template-columns: 340px minmax(0, 1fr); gap: 64px; }
+  .grid { align-items: center; }
+  .arch { aspect-ratio: auto; height: 440px; padding: 8%; }
   .arch img { right: -34%; width: 150%; }
-  .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 7vw, 128px); align-items: center; }
-  .body { gap: 20px; margin-top: 26px; }
-  .places { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 7vw, 128px); }
+  .years { font-size: 4.5rem; }
+  .body { margin-top: 14px; gap: 10px; max-width: none; }
+  .creds { margin-top: 16px; }
+  .creds > div { padding-block: 9px; }
+  .creds dt { font-size: 1rem; }
+  .places { margin-top: 32px; }
 }

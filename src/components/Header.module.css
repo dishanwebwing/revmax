@@ -9,7 +9,6 @@
   .actions { display: flex; justify-content: flex-end; gap: 10px; white-space: nowrap; }
   .toggle { display: none; }
 }
-@media (min-width: 96rem) { .bar { max-width: none; padding-inline: var(--edge); } }
 .list { display: flex; gap: clamp(0px, 0.4vw, 10px); }
 .item { position: relative; }
 .link { display: flex; align-items: center; gap: 6px; height: 48px; padding-inline: clamp(7px, 0.85vw, 14px); font-family: var(--font-display); font-weight: 500; font-size: 0.9380rem; white-space: nowrap; color: #fff; transition: color 0.2s; }
@@ -18,6 +17,13 @@
 .link { position: relative; }
 .link::after { content: ""; position: absolute; left: clamp(7px, 0.85vw, 14px); right: clamp(7px, 0.85vw, 14px); bottom: 7px; height: 2px; background: var(--color-lime); transform: scaleX(0); transform-origin: left; transition: transform 0.28s var(--ease); }
 :is(.link[data-current="true"], .item[data-current="true"] .link)::after { transform: none; }
+@media (min-width: 64rem) {
+  .bar { max-width: none; padding-inline: var(--edge); gap: 12px; }
+  .link { padding-inline: 8px; font-size: 0.9rem; }
+  .link::after { left: 8px; right: 8px; }
+  .actions { gap: 8px; }
+  .actions :global(.btn) { padding-inline: 12px; }
+}
 .chev { width: 16px; height: 16px; color: var(--color-lime); transition: transform 0.28s var(--ease); }
 .item[data-open="true"] .chev { transform: rotate(180deg); }
 .menu { position: absolute; top: 100%; left: -10px; min-width: 300px; padding: 10px; background: #fff; color: var(--color-midnight); border-radius: 14px; box-shadow: 0 18px 40px rgb(11 27 30 / 0.22); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.28s var(--ease), visibility 0s 0.2s; }

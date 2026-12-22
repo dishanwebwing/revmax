@@ -9,8 +9,10 @@
 .region[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .region > div { overflow: hidden; min-height: 0; }
 .region p { max-width: 38em; padding-bottom: 20px; }
+@media (max-width: 47.99rem) { .item button { min-height: 52px; padding-block: 10px; font-size: 1.0625rem; } }
 @media (min-width: 64rem) {
-  .item button { min-height: 66px; }
-  .grid { grid-template-columns: 4fr 7fr; gap: clamp(48px, 7vw, 128px); }
+  .item button { min-height: 46px; padding-block: 8px; font-size: 1.0625rem; }
+  .region p { padding-bottom: 12px; }
+  .grid { grid-template-columns: 4fr 7fr; gap: 64px; }
   .aside { position: sticky; top: calc(var(--header) + 48px); align-self: start; }
 }

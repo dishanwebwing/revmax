@@ -19,19 +19,18 @@
   .step::before, .step::after { display: none; }
 }
 @media (min-width: 64rem) {
-  /* Four stairs. Each illustration stands on its own tread. */
-  .steps { --rise: clamp(36px, 3.8vw, 64px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 24px; align-items: start; }
+  .head { max-width: 46%; }
+  /* Four stairs, pulled up beside the heading. Each illustration stands on its own tread. */
+  .steps { --rise: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: -40px; align-items: start; }
   .step { display: block; padding: calc((3 - var(--i)) * var(--rise)) 0 0; }
   .step::before, .step::after { display: none; }
-  .art { height: clamp(190px, 17vw, 290px); display: flex; align-items: flex-end; padding-left: 8%; }
+  .art { height: 180px; display: flex; align-items: flex-end; padding-left: 8%; }
   .art img { height: 100%; width: auto; max-width: 92%; object-fit: contain; object-position: bottom; }
   .tread { position: relative; display: block; height: 3px; margin-top: -4px; background: var(--color-midnight); transform-origin: left; }
   .step + .step .tread::before { content: ""; position: absolute; left: 0; top: 0; width: 3px; height: var(--rise); background: var(--color-midnight); }
-  .copy { padding: 22px 26px 0 20px; }
+  .copy { padding: 14px 20px 0 18px; }
   .step:first-child .copy { padding-left: 0; }
 }
-/* Pull the stairs up beside the heading so the top right corner is used. */
-@media (min-width: 75rem) { .steps { margin-top: calc(-1 * clamp(100px, 9vw, 150px)); } .head { max-width: 46%; } }
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   .tread { transition: transform 0.7s var(--ease); transition-delay: calc(var(--i) * 140ms); }
   :global([data-reveal-ready]) .step:not([data-shown]) .tread { transform: scaleX(0); }
