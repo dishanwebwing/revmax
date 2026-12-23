@@ -1,18 +1,19 @@
-.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.aside p { margin-top: var(--gap-lede); }
 .item { border-top: 1px solid var(--line); }
 .item:last-child { border-bottom: 1px solid var(--line); }
-.item button { display: flex; width: 100%; min-height: 58px; padding-block: 13px; align-items: center; justify-content: space-between; gap: 24px; text-align: left; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.125rem, 1.04rem + 0.42vw, 1.4375rem); line-height: 1.25; letter-spacing: -0.03em; }
+.item button { display: flex; width: 100%; min-height: 60px; padding-block: 17px; align-items: center; justify-content: space-between; gap: 24px; text-align: left; font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.03em; }
 .item button:hover { color: var(--color-forest); }
 .item svg { flex: none; transition: transform 0.35s var(--ease); }
 .item button[aria-expanded="true"] svg { transform: rotate(45deg); }
 .region { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.38s var(--ease), visibility 0s 0.38s; }
 .region[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 .region > div { overflow: hidden; min-height: 0; }
-.region p { max-width: 38em; padding-bottom: 20px; }
-@media (max-width: 47.99rem) { .item button { min-height: 52px; padding-block: 10px; font-size: 1.0625rem; } }
+.region p { max-width: 38em; padding-bottom: 24px; }
+@media (min-width: 48rem) { .item button { font-size: 1.25rem; } }
 @media (min-width: 64rem) {
-  .item button { min-height: 46px; padding-block: 8px; font-size: 1.0625rem; }
-  .region p { padding-bottom: 12px; }
+  .item button { padding-block: 19px; }
+  .region p { padding-bottom: 28px; }
   .grid { grid-template-columns: 4fr 7fr; gap: 64px; }
   .aside { position: sticky; top: calc(var(--header) + 48px); align-self: start; }
 }

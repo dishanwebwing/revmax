@@ -1,28 +1,27 @@
 .about { background: var(--color-cool); }
-.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
 .arch { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.3; border-radius: 999px 999px 0 0; background: var(--color-petrol); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 7%; }
 .arch img { position: absolute; z-index: -1; right: -22%; bottom: 8%; width: 122%; max-width: none; }
 .arch::after { content: ""; position: absolute; inset: 22% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(11 27 30 / 0.82) 38%, var(--color-petrol) 66%); }
 .years { font-family: var(--font-display); font-size: clamp(4rem, 2.8rem + 6vw, 9rem); line-height: 0.9; letter-spacing: -0.07em; color: var(--color-lime); }
-.arch p { margin-top: 10px; max-width: 18em; line-height: 1.4; }
-.body { display: grid; gap: 16px; margin-top: 20px; max-width: 38em; }
-.creds { margin-top: 26px; }
-.creds > div { display: grid; gap: 2px 28px; padding-block: 14px; border-top: 1px solid var(--line); }
+.arch p { margin-top: 10px; max-width: 18em; font-size: 1rem; line-height: 1.4; }
+.body { display: grid; gap: var(--gap-para); margin-top: var(--gap-lede); max-width: 38em; }
+.creds { margin-top: 30px; }
+.creds > div { display: grid; gap: 6px 28px; padding-block: 18px; border-top: 1px solid var(--line); }
 .creds dt { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; letter-spacing: -0.02em; }
-.more { margin-top: 12px; }
-.places { margin-top: clamp(36px, 5.4vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.more { margin-top: var(--gap-cta); }
+.places { margin-top: var(--gap-group); display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 @media (min-width: 40rem) and (max-width: 63.99rem) { .arch { width: 420px; } }
 @media (min-width: 48rem) { .creds > div { grid-template-columns: 11em 1fr; } }
-@media (max-width: 47.99rem) { .years { font-size: 3.75rem; } .places { margin-top: 28px; } }
+@media (max-width: 47.99rem) { .years { font-size: 3.75rem; } }
 @media (min-width: 64rem) {
   .grid, .places { grid-template-columns: 340px minmax(0, 1fr); gap: 64px; }
   .grid { align-items: center; }
   .arch { aspect-ratio: auto; height: 440px; padding: 8%; }
   .arch img { right: -34%; width: 150%; }
   .years { font-size: 4.5rem; }
-  .body { margin-top: 14px; gap: 10px; max-width: none; }
-  .creds { margin-top: 16px; }
-  .creds > div { padding-block: 9px; }
-  .creds dt { font-size: 1rem; }
-  .places { margin-top: 32px; }
+  .body { max-width: none; }
+  .creds { margin-top: 36px; }
+  .more { margin-top: 20px; }
+  .places { margin-top: 64px; }
 }

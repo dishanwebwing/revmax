@@ -27,18 +27,18 @@ export default function ContactPage() {
         intro="Tell us about your property and the support you need. We will contact you on the mobile number you provide."
       />
       <section className="section" aria-labelledby="direct-title">
-        <div className="wrap grid gap-6 sm:grid-cols-2 lg:grid-cols-[5fr_3fr_4fr] lg:gap-16">
+        <div className="wrap grid gap-9 sm:grid-cols-2 lg:grid-cols-[5fr_3fr_4fr] lg:gap-16">
           <div className="sm:max-lg:col-span-2">
             <h2 id="direct-title" className="h-section">Prefer to speak to us?</h2>
-            <a href={SITE.phoneHref} className="btn btn-dark mt-6">{SITE.phone} <Phone size={19} aria-hidden="true" /></a>
+            <a href={SITE.phoneHref} className="btn btn-dark mt-8">{SITE.phone} <Phone size={19} aria-hidden="true" /></a>
           </div>
-          <div className="border-t border-(--line) pt-4">
+          <div className="border-t border-(--line) pt-6">
             <h3 className="font-semibold">Your contact</h3>
-            <p className="muted mt-1">{SITE.contactName}<br />{SITE.contactRole}</p>
+            <p className="muted mt-3">{SITE.contactName}<br />{SITE.contactRole}</p>
           </div>
-          <div className="border-t border-(--line) pt-4">
+          <div className="border-t border-(--line) pt-6">
             <h3 className="font-semibold">Location and coverage</h3>
-            <p className="muted mt-1">{SITE.city}, {SITE.state}<br />Serving hotels in {SITE.coverage}</p>
+            <p className="muted mt-3">{SITE.city}, {SITE.state}<br />Serving hotels in {SITE.coverage}</p>
           </div>
         </div>
       </section>

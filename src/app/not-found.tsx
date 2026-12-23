@@ -13,8 +13,8 @@ export default function NotFound() {
       <div className="wrap pt-5"><Link href="/" className="inline-block"><Logo /></Link></div>
       <div className="wrap my-auto py-10">
         <h1 className="h-section">We could not <br /><span className="text-lime">find that page.</span></h1>
-        <p className="mt-5 max-w-[26em]">The address may have changed or may have been typed incorrectly.</p>
-        <div className="mt-7 flex flex-wrap gap-3">
+        <p className="mt-6 max-w-[26em]">The address may have changed or may have been typed incorrectly.</p>
+        <div className="mt-9 flex flex-wrap gap-3">
           <Link href="/" className="btn btn-lime">Back to home <Arrow /></Link>
           <Link href="/services/" className="btn btn-lime-line">View our services <Arrow /></Link>
         </div>

@@ -33,16 +33,16 @@ export default function PrivacyPage() {
   return (
     <article className="wrap max-w-none pt-3 pb-(--space)">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Privacy information" }]} />
-      <h1 className="h-section mt-2">Privacy information</h1>
-      <p className="mt-4 max-w-[38em]">This page explains how this website uses the information you enter.</p>
-      <div className="mt-8 grid max-w-[60rem] gap-7">
+      <h1 className="h-section mt-5">Privacy information</h1>
+      <p className="mt-6 max-w-[38em]">This page explains how this website uses the information you enter.</p>
+      <div className="mt-12 grid max-w-[60rem] gap-10">
         {SECTIONS.map((section) => (
-          <section key={section.title} className="grid gap-2 border-t border-(--line) pt-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
+          <section key={section.title} className="grid gap-4 border-t border-(--line) pt-7 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
             <h2 className="h-card">{section.title}</h2>
-            <div className="muted grid gap-3">{section.text.map((p) => <p key={p}>{p}</p>)}</div>
+            <div className="muted grid gap-(--gap-para)">{section.text.map((p) => <p key={p}>{p}</p>)}</div>
           </section>
         ))}
-        <section className="grid gap-2 border-t border-(--line) pt-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
+        <section className="grid gap-4 border-t border-(--line) pt-7 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
           <h2 className="h-card">Questions</h2>
           <p className="muted">
             To ask about details you have sent, or to agree confidentiality terms before sharing hotel data, please call{" "}

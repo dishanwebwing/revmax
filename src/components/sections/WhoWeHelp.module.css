@@ -1,32 +1,40 @@
 .who { background: var(--color-midnight); overflow: clip; isolation: isolate; }
 .bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; opacity: 0.75; }
-.head { color: var(--color-lime); margin-bottom: 28px; }
-.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+/* A taller section shows more of the background instead of enlarging it. The lower edge fades into the section colour. */
+@media (max-width: 83.99rem) { .bg { height: min(100%, var(--bg)); --bg: clamp(718px, 1186px - 113.6vw, 757px); mask-image: linear-gradient(#000 calc(100% - 160px), transparent); } }
+@media (max-width: 22.49rem) { .bg { --bg: 855px; } }
+@media (min-width: 48rem) { .bg { --bg: 698px; } }
+@media (min-width: 64rem) { .bg { --bg: 60vw; } }
+@media (max-height: 500px) and (orientation: landscape) { .bg { --bg: 615px; } }
+@media (min-width: 56.25rem) and (max-height: 500px) and (orientation: landscape) { .bg { --bg: 632px; } }
+@media (max-width: 47.99rem) and (max-height: 500px) and (orientation: landscape) { .bg { --bg: 650px; } }
+.head { color: var(--color-lime); margin-bottom: var(--gap-head); }
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 46px; }
 /* Phones: artwork beside the text, which keeps all three close together. */
 .item { display: grid; grid-template-columns: clamp(68px, 22vw, 124px) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 16px; scroll-margin-top: 12px; }
 .art { grid-row: 1 / 5; align-self: start; }
 .art img { width: 100%; height: auto; max-height: 150px; object-fit: contain; transition: transform 0.45s var(--ease); }
-.item h3 { font-size: 1.125rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.25; text-transform: uppercase; }
-.item p { margin: 8px 0 16px; max-width: 28em; color: #d3dddd; }
+.item h3 { font-size: 1.1875rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.25; text-transform: uppercase; }
+.item p { margin: 12px 0 22px; max-width: 28em; color: #d3dddd; }
 .item .cta { justify-self: start; min-height: 48px; padding: 10px 12px; gap: 8px; }
 @media (max-width: 47.99rem) { .item .cta { font-size: 0.8125rem; letter-spacing: 0.01em; } }
 @media (min-width: 48rem) {
-  .head { text-align: center; margin-bottom: clamp(36px, 4.4vw, 72px); }
+  .head { text-align: center; }
   /* One shared set of rows, so titles, text and buttons line up whatever their length. */
   .list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; gap: 0 clamp(20px, 3vw, 56px); }
   .item { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; justify-items: center; text-align: center; }
   .art { grid-row: auto; height: clamp(190px, 19vw, 310px); display: flex; align-items: flex-end; justify-content: center; }
   .art img { height: 100%; width: auto; max-width: 100%; max-height: none; }
   .item:nth-child(3) .art img { height: 94%; }
-  .item h3 { margin-top: 26px; letter-spacing: 0.06em; }
-  .item p { margin: 12px 0 24px; max-width: 21em; }
+  .item h3 { margin-top: 26px; letter-spacing: 0.05em; }
+  .item p { margin: 14px 0 28px; max-width: 21em; }
   .item .cta { justify-self: center; min-height: 54px; padding: 12px 16px 12px 22px; gap: 14px; min-width: min(100%, 268px); }
 }
 @media (min-width: 64rem) {
-  .head { margin-bottom: 24px; }
+  .head { margin-bottom: 52px; }
   .art { height: 190px; }
-  .item h3 { margin-top: 18px; font-size: 1rem; }
-  .item p { margin: 8px 0 18px; }
+  .item h3 { margin-top: 28px; font-size: 1.375rem; letter-spacing: 0.04em; }
+  .item p { margin: 16px 0 34px; }
   .item .cta { min-height: 44px; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
