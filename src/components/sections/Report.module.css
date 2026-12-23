@@ -29,3 +29,21 @@
   .caveat { margin-top: 18px; }
   .actions { margin-top: var(--gap-cta); }
 }
+/* Desktop: the whole section fits one screen below the header. */
+@media (min-width: 64rem) {
+  .report { min-height: calc(100svh - var(--header)); padding-block: 18px; display: grid; align-content: center; scroll-margin-top: -12px; }
+  .paperWrap { width: 100%; max-width: 520px; }
+  .paper { padding: 20px 26px; }
+  .paper h3 { margin-top: 10px; font-size: 1.375rem; }
+  .paper h3 + p { margin-top: 2px; font-size: 1rem; line-height: 1.5; }
+  .paper table { margin-top: 12px; font-size: 1rem; }
+  .paper td, .paper tbody th, .paper tfoot th { padding-block: 7px; }
+  .paper small { margin-top: 2px; font-size: 0.8125rem; }
+  .paper tfoot :is(th, td) { font-size: 1.0625rem; padding-bottom: 0; }
+  .caveat { margin-top: 12px; font-size: 0.8125rem; }
+  .copy h2 { font-size: 2.625rem; }
+  .copy > p { margin-top: 18px; }
+  .areas { margin-top: 18px; font-size: 1rem; }
+  .areas li { padding-block: 7px; }
+  .actions { margin-top: 22px; }
+}
